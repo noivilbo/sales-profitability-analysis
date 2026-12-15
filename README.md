@@ -73,7 +73,7 @@ The full analysis, findings, and recommendations are available in the [Final Rep
 
 Run from the repository root (the `\copy` command in step 3 is specific to `psql`):
 
-1. `pip install -r requirements.txt`, then run `notebooks/01_data_quality.ipynb` (generates `data/processed/samplesuperstore_clean.csv`).
+1. Download the dataset to `data/raw/samplesuperstore.csv` (see [Dataset](#dataset)), run `pip install -r requirements.txt`, then run `notebooks/01_data_quality.ipynb` (it reads the raw file and generates `data/processed/samplesuperstore_clean.csv`).
 2. `psql -d <your_database> -f sql/01_create_main.sql`
 3. `psql -d <your_database> -f sql/01b_load_main.sql` (should report 10,192 order lines)
 4. `psql -d <your_database> -f sql/03_views_star.sql`
@@ -85,6 +85,8 @@ Run from the repository root (the `\copy` command in step 3 is specific to `psql
 ## Dataset
 
 The project uses the [Superstore Sales Dataset on Kaggle](https://www.kaggle.com/datasets/himanshuuike/superstore-sales-dataset/data). The dataset is published under the **CC0: Public Domain license.**
+
+The data is not versioned in this repository. To reproduce the analysis, download the CSV from Kaggle and save it as `data/raw/samplesuperstore.csv` (create the `data/raw/` folder if it does not exist).
 
 ## Project Structure
 
