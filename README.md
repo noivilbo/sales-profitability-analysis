@@ -46,18 +46,18 @@ The dashboard covers:
 
 ## Key Findings & Business Insights
 
-SQL exploration and annual trend analysis uncovered critical business drivers that go beyond basic summaries:
+One line each; the numbers, tables and caveats are in the [full report](docs/Report.md).
 
-- **Granular Loss Drivers in Furniture & Supplies:** While the Furniture category exhibits a weak overall margin (2.6%), a deep sub-category drill-down exposes the exact root causes: Tables (−8.5%), Bookcases (−3.1%), and Supplies (−2.5%) operate at a net loss, dragging down overall profitability.
-- **The True Cost of Aggressive Discounting:** Discount strategy is tightly associated with margin erosion. Order lines with 0% discount yield a healthy 29.6% profit margin, whereas discounts above 20% result in a collective net loss of ~$136,000 across 1,414 order lines; the 874 lines discounted 60% to 80% account for 57% of it on only 2.8% of sales. A simulated 20% cap points to a profit of roughly $428K–$512K against $292K today, under stated assumptions.
-- **Year-over-Year Trajectory (2023–2026):** Separating seasonal aggregation into distinct annual timelines reveals clear phases:
-  * 2023: Baseline performance with a ~10.5% profit margin.
-  * 2024: Sales fell 4.2%, yet profit rose 20% as the margin improved.
-  * 2025–2026: Sales grew +29.8% in 2025 and +21.4% in 2026, with profit margins stabilizing around 13%.
-- **Regional Performance:** Central's 7.9% margin (vs. 15.0% in West) is not explained by product mix: Furniture is 32.7% of its sales, in line with other regions. Its effective discount is 24.6% (vs. 15.5% in West), and about $26K of its ~$30K profit gap comes from Office Supplies, where the effective discount is 32.4%. In Technology, where its discount is in line with West's (16.4% vs. 17.3%), Central has the highest margin of all regions (19.8%). Also, 18.9% of Central's order lines carry discounts of 60% or more (3.1% in West); without them, its margin would be 15.9% against 16.8% in West.
-- **Regression check:** controlling for sub-category does not shrink Central's margin gap versus West. Adding discount absorbs about 45% of the dollar-weighted gap (and eliminates it with discount bands) and about 81% of the unweighted gap, so the size of the effect depends on the weighting and is reported both ways.
+- **Discounts above 20% lose money.** No-discount lines earn a 29.6% margin; lines above 20% lose ~$136K across 1,414 order lines (−37.3%). 20% is the last discount level with a positive margin.
+- **Clearance-level discounts (60%+) are most of the loss.** 874 lines (2.8% of sales) account for 57% of it, and 71% of those lines are Binders.
+- **Central's gap is a discount story, not a mix story.** Margin 7.9% vs. 15.0% in West; effective discount 24.6% vs. 15.5%; 18.9% of Central's lines are at 60%+ (West: 3.1%). Without those lines the gap falls from 7.1 to 0.9 points.
+- **It is concentrated in two states.** Texas and Illinois hold 438 of Central's 442 clearance lines and run a −15.3% margin; the rest of Central earns 30.9%. (Descriptive; not tested with a model.)
+- **Regression check.** Controlling for sub-category does not shrink Central's gap; adding discount absorbs about 45% of the dollar-weighted gap (it disappears with discount bands, borderline) and about 81% of the unweighted gap. Both weightings are reported.
+- **Loss-making sub-categories.** Tables (−8.5%), Bookcases (−3.1%) and Supplies (−2.5%).
+- **Trajectory (simulated dates).** Sales fell 4.2% in 2024 while profit rose 20%, then grew +29.8% in 2025 and +21.4% in 2026 at a ~13% margin.
+- **Scenario.** A 20% cap points to $428K–$512K of profit against $292K today, under stated assumptions; the lower end is the safer reading.
 
-*(Explore the underlying query outputs and data models in [sql/results/](sql/results))*
+*(Query outputs: [sql/results/](sql/results))*
 
 ## Strategic Recommendations
 
@@ -80,7 +80,7 @@ Run from the repository root (the `\copy` command in step 3 is specific to `psql
 5. `psql -d <your_database> -f sql/04_model_checks.sql` (every check should return the result described in its comment)
 6. Open `powerbi/superstore_sales_analysis.pbix` and refresh the data source.
 
-`sql/02_analysis.sql` and the queries `sql/05_regional_mix.sql` to `sql/08_clearance_impact.sql` can be run at any point after step 4. `notebooks/02_discount_regression.ipynb` reads the same processed CSV and needs `statsmodels` and `matplotlib` (add both to `requirements.txt`).
+`sql/02_analysis.sql` and the queries `sql/05_regional_mix.sql` to `sql/09_clearance_concentration.sql` can be run at any point after step 4. `notebooks/02_discount_regression.ipynb` reads the same processed CSV and uses the packages in `requirements.txt` (`statsmodels`, `matplotlib`, `numpy`).
 
 ## Dataset
 
@@ -109,7 +109,9 @@ sales-profitability-analysis/
 │   ├── 05b_central_gap.sql
 │   ├── 06_discount_scenario.sql
 │   ├── 07_clearance_by_region.sql
-│   └── 08_clearance_impact.sql
+│   ├── 08_clearance_impact.sql
+│   ├── 09_clearance_concentration.sql
+│   └── export_results.sql
 ├── powerbi/
 ├── docs/
 │   ├── Report.md
