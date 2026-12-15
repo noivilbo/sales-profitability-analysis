@@ -124,6 +124,31 @@ These figures are association, not proof of causation, and they are calculated f
 - **Without them, Central's gap nearly disappears.** Its margin would be 15.9% against 16.8% in West: the gap falls from 7.1 to 0.9 points (about 87% smaller), and Central would sit above South (14.5%).
 - The last column removes those order lines; it is not a pricing simulation, and it is an association, not proof of causation.
 
+### Where the clearance lines sit
+
+`sql/09_clearance_concentration.sql` breaks the 874 order lines at 60% or more down by sub-category and, for Central, by state.
+
+| Sub-category | Lines at 60%+ | % of all 60%+ lines | Sales at 60%+ | Profit at 60%+ |
+|--------------|---------------|---------------------|---------------|----------------|
+| Binders      | 617           | 70.6%               | $36,194       | −$38,562       |
+| Furnishings  | 147           | 16.8%               | $7,052        | −$6,134        |
+| Appliances   | 67            | 7.7%                | $3,383        | −$8,630        |
+| Machines     | 23            | 2.6%                | $15,602       | −$19,579       |
+| Bookcases    | 17            | 1.9%                | $2,604        | −$4,093        |
+
+Central split into Texas + Illinois and the rest of the region (other states plus Manitoba):
+
+| Central group    | Order lines | Sales    | Profit   | Margin | Lines at 60%+ | Margin without 60%+ |
+|------------------|-------------|----------|----------|--------|---------------|---------------------|
+| Texas + Illinois | 1,477       | $250,354 | −$38,337 | −15.3% | 438           | −0.8%               |
+| Rest of Central  | 858         | $252,817 | $78,203  | 30.9%  | 4             | 31.0%               |
+
+- **Binders hold 71% of all clearance-level lines** and 50% of their loss ($38.6K of $77.0K). Binders in Central earn −1.7% (236 of 372 lines at 60% or more), against 10.5% in South, 22.0% in East and 28.8% in West.
+- **Central's weakness is concentrated in two states.** Texas and Illinois are 63% of Central's order lines and 10.8% of company sales. They hold 438 of Central's 442 clearance-level lines (281 in Texas, 157 in Illinois) and lose $38.3K, while the rest of Central earns a 30.9% margin, above every region's overall margin.
+- **Every Binders line in Texas and Illinois (233 lines) carries exactly an 80% discount.** A pattern this regular looks like a systematic pricing rule or a data artifact, and it is worth confirming with whoever owns pricing before acting on it.
+- **Clearance does not explain all of it.** Without the 60%+ lines, Texas and Illinois still sit at about break-even (−0.8%), against 31.0% for the rest of Central, so other discounting or cost factors in those two states remain unexplained.
+- This is a descriptive breakdown of one dataset, not a causal estimate, and states are a different cut from the region-level regression below.
+
 ## Regression Check
 
 `notebooks/02_discount_regression.ipynb` models the margin of each order line (in percentage points) with West as the reference region and heteroskedasticity-robust standard errors. The dollar-weighted version (weighted by sales) matches the margin definition used in the rest of this report; the unweighted version counts every order line equally.
@@ -211,4 +236,5 @@ The business grew over the period, but sales growth did not always translate int
 - The regression is observational and its standard errors are not clustered by order. The share of Central's gap absorbed by discount depends on weighting and specification (dollar-weighted: about 45% with a linear term and all of it with bands; unweighted: about 81%, with a residual of about −6 pp).
 - Discount levels with few order lines (15%, 32% and 45%) give unstable margins.
 - "Margin without 60%+" removes those order lines; it does not simulate a price change.
+- The state and sub-category breakdown of clearance lines is descriptive and was not tested with a model; the uniform 80% discount on Binders in Texas and Illinois may reflect a pricing rule or an artifact of the dataset.
 - The scenario assumes that costs do not change and that `sales` is net of discount.
