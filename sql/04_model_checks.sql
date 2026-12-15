@@ -59,7 +59,7 @@ WHERE postal_code ~* 'nan' OR postal_code ~ '\.0$';
 -- 6. "Average discount" has more than one definition. Compare them per region so the
 --    README, the report and the dashboard all use the same one.
 --      simple      = plain average of the discount column
---      sales_wtd   = weighted by net sales (what 03_view.sql used)
+--      sales_wtd   = weighted by net sales (what the earlier pre-aggregated views used)
 --      effective   = total discount given / total pre-discount value (recommended)
 SELECT
     l.region,

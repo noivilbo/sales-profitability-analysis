@@ -1,4 +1,9 @@
--- Simulação: teto de 20% de desconto (assume que sales é líquido de desconto e custos fixos)
+-- ==========================================================
+-- 06_discount_scenario.sql
+-- Simulation: cap discounts at 20%.
+-- Assumes `sales` is already net of discount and that costs do not change.
+-- This is an estimate on historical data, not a forecast. Run after 01b_load_main.sql.
+-- ==========================================================
 WITH repriced AS (
     SELECT sales, profit, discount,
            CASE WHEN discount > 0.20

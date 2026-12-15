@@ -1,4 +1,8 @@
--- Mix de produtos ou desconto? Margem e desconto por região e categoria
+-- ==========================================================
+-- 05_regional_mix.sql
+-- Product mix or discount? Margin and effective discount by region and category,
+-- plus each category's share of the region's sales. Run after 03_views_star.sql.
+-- ==========================================================
 SELECT
     l.region,
     p.category,

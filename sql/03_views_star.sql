@@ -1,6 +1,6 @@
 -- ==========================================================
 -- 03_views_star.sql
--- Star schema served to Power BI (replaces the pre-aggregated views in 03_view.sql)
+-- Star schema served to Power BI (replaces the earlier pre-aggregated views)
 --
 -- Why: pre-aggregated views are isolated "islands" in Power BI. They share no keys,
 -- so one slicer cannot filter all visuals, orders cannot be re-counted at another

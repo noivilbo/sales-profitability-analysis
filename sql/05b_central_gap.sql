@@ -1,4 +1,9 @@
--- Quanto lucro o Central teria com a margem das outras regiões em cada categoria
+-- ==========================================================
+-- 05b_central_gap.sql
+-- How much profit would Central make at the margin the other regions earn in each
+-- category? The gap per category shows where Central's shortfall sits.
+-- Run after 03_views_star.sql.
+-- ==========================================================
 WITH by_cat AS (
     SELECT l.region, p.category, SUM(f.sales) AS sales, SUM(f.profit) AS profit
     FROM public.vw_fact_sales f
