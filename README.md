@@ -35,7 +35,7 @@ During the data preparation phase in Python, several data integrity issues were 
 
 ![Sales & Profitability Dashboard](images/overview.png)
 
-(For a complete view of all report pages and cross-filtering capabilities, please check the exported PDF report in [Dashboard Report](docs/dashboard_report.pdf) or review the [Power BI file](powerbi/superstore_sales_analysis.pbix)).
+(For a complete view of all report pages and cross-filtering capabilities, please check the exported PDF report in [Dashboard Report](docs/dashboard_report.pdf)).
 
 The dashboard covers:
 
@@ -78,7 +78,7 @@ Run from the repository root (the `\copy` command in step 3 is specific to `psql
 3. `psql -d <your_database> -f sql/01b_load_main.sql` (should report 10,192 order lines)
 4. `psql -d <your_database> -f sql/03_views_star.sql`
 5. `psql -d <your_database> -f sql/04_model_checks.sql` (every check should return the result described in its comment)
-6. Open `powerbi/superstore_sales_analysis.pbix` and refresh the data source.
+6. (Optional) Build the dashboard in Power BI Desktop by connecting to the views created in step 4 through the PostgreSQL connector. The `.pbix` file is not versioned; the exported report is in [docs/dashboard_report.pdf](docs/dashboard_report.pdf).
 
 `sql/02_analysis.sql` and the queries `sql/05_regional_mix.sql` to `sql/09_clearance_concentration.sql` can be run at any point after step 4. `notebooks/02_discount_regression.ipynb` reads the same processed CSV and uses the packages in `requirements.txt` (`statsmodels`, `matplotlib`, `numpy`).
 
@@ -112,7 +112,6 @@ sales-profitability-analysis/
 │   ├── 08_clearance_impact.sql
 │   ├── 09_clearance_concentration.sql
 │   └── export_results.sql
-├── powerbi/
 ├── docs/
 │   ├── Report.md
 │   └── dashboard_report.pdf

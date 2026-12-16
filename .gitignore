@@ -23,3 +23,6 @@ data/processed/
 # SQL Results: Ignore general CSVs globally, but explicitly allow sql/results tracking
 *.csv
 !sql/results/*.csv
+
+# Power BI file stays local; the exported PDF in docs/ is versioned
+*.pbix
